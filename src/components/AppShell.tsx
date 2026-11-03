@@ -4,7 +4,6 @@ import {
   Home, Megaphone, CalendarDays, Trophy, Library, GraduationCap, ClipboardCheck, HeartPulse,
   Lightbulb, HelpCircle, Bell, Info, Menu, X, Bot, Sparkles,
 } from "lucide-react";
-import logo from "@/assets/peoplehub-logo.png.asset.json";
 import { ChatBox } from "./ChatBox";
 import { Onboarding } from "./Onboarding";
 import { usePersisted, seedNotifications, type Notification } from "@/lib/store";
@@ -42,7 +41,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const sidebar = (
     <nav className="flex h-full flex-col gap-5 overflow-y-auto bg-navy-gradient px-4 py-5 text-navy-foreground">
       <Link to="/" className="flex items-center gap-3 rounded-xl bg-card p-2" onClick={() => setOpen(false)}>
-        <img src={logo.url} alt="PeopleHub" className="h-11 w-11 object-cover object-top" style={{ objectPosition: "50% 25%" }} />
+        <img src="/favicon.png" alt="PeopleHub" className="h-10 w-10" />
         <span className="font-display text-lg font-bold text-navy">PeopleHub</span>
       </Link>
       {NAV.map((g) => (
