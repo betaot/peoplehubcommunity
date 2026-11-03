@@ -35,7 +35,7 @@ export type Notice = { id: string; title: string; body: string; type: "Comunicad
 export type Training = { id: string; title: string; date: string; time: string; mode: "Online" | "Presencial"; instructor: string; seats: number; enrolled?: boolean };
 export type Achievement = { id: string; author: string; team: string; text: string; date: string; likes: number; liked?: boolean };
 export type Doc = { id: string; title: string; category: "Manuais" | "Políticas" | "Formulários" | "Treinamento" | "Saúde"; size: string; updated: string };
-export type Suggestion = { id: string; category: "Trabalho" | "Convivência" | "Bem-estar" | "Estrutura"; text: string; anonymous: boolean; author?: string; date: string; votes: number; status: "Recebida" | "Em análise" | "Implementada" };
+export type Suggestion = { id: string; category: "Trabalho" | "Convivência" | "Bem-estar" | "Estrutura"; text: string; anonymous: boolean; author?: string | undefined; date: string; votes: number; status: "Recebida" | "Em análise" | "Implementada" };
 export type Notification = { id: string; text: string; date: string; read: boolean; to: string };
 export type Course = { id: string; title: string; level: "Jovem Aprendiz" | "Júnior" | "Pleno" | "Sênior" | "Liderança"; kind: "Material" | "Tutorial" | "Dica" | "Curso"; minutes: number; desc: string; progress: number };
 

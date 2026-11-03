@@ -34,13 +34,13 @@ function Avaliacao() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (scores.includes(0) || !peerScore) return toast.error("Responda todas as perguntas antes de enviar.");
+    if (scores.includes(0) || !peerScore) { toast.error("Responda todas as perguntas antes de enviar."); return; }
     setResults((p) => [...p, { month, scores }]);
     toast.success("Avaliação enviada de forma anônima. Obrigado!");
   }
 
   const avg = (i: number) => {
-    const all = results.map((r) => r.scores[i]);
+    const all = results.map((r) => r.scores[i] ?? 0);
     return all.length ? (all.reduce((a, b) => a + b, 0) / all.length).toFixed(1) : "—";
   };
 
@@ -62,7 +62,7 @@ function Avaliacao() {
           {QUESTIONS.map((q, i) => (
             <div key={i} className="card-surface p-5">
               <p className="font-semibold text-navy">{i + 1}. {q}</p>
-              <Stars value={scores[i]} onChange={(v) => setScores((s) => s.map((x, k) => k === i ? v : x))} />
+              <Stars value={scores[i] ?? 0} onChange={(v) => setScores((s) => s.map((x, k) => k === i ? v : x))} />
             </div>
           ))}
           <div className="card-surface space-y-3 p-5">

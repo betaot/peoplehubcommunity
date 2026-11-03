@@ -46,7 +46,7 @@ function BemEstar() {
             <ul className="space-y-3">
               {SPECIALISTS.map((s) => (
                 <li key={s.name} className="flex items-center gap-3">
-                  <div className="relative grid h-10 w-10 place-items-center rounded-full bg-teal-soft font-bold text-primary-strong">{s.name.split(" ").slice(-1)[0][0]}
+                  <div className="relative grid h-10 w-10 place-items-center rounded-full bg-teal-soft font-bold text-primary-strong">{s.name.split(" ").pop()?.[0]}
                     <span className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-card ${s.online ? "bg-primary" : "bg-border"}`} /></div>
                   <div className="flex-1"><p className="text-sm font-semibold">{s.name}</p><p className="text-xs text-muted-foreground">{s.role}</p></div>
                   <button className="btn btn-ghost !px-3 !py-1.5" onClick={() => toast.success(`Atendimento solicitado com ${s.name}`, { description: "Você receberá uma notificação quando o especialista entrar no chat." })}><CalendarCheck className="h-4 w-4" /></button>

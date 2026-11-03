@@ -22,7 +22,7 @@ function Sugestoes() {
 
   function send(e: React.FormEvent) {
     e.preventDefault();
-    if (text.trim().length < 5) return toast.error("Descreva sua sugestão com um pouco mais de detalhe.");
+    if (text.trim().length < 5) { toast.error("Descreva sua sugestão com um pouco mais de detalhe."); return; }
     setItems((p) => [{ id: uid(), category: cat, text, anonymous: anon, author: anon ? undefined : "Maria Clara", date: new Date().toISOString().slice(0, 10), votes: 0, status: "Recebida" }, ...p]);
     setText("");
     toast.success("Sugestão enviada ao RH. Obrigado por contribuir!");

@@ -20,7 +20,7 @@ export function Onboarding() {
   }, []);
   if (!open) return null;
   const close = () => { localStorage.setItem("ph:onboarded", "1"); setOpen(false); };
-  const S = STEPS[i];
+  const S = STEPS[i]!;
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-navy/60 p-4">
       <div className="w-full max-w-md overflow-hidden card-surface">
