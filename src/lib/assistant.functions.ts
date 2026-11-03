@@ -1,0 +1,35 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const schema = z.object({
+  mode: z.enum(["geral", "bem-estar"]),
+  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) })).min(1).max(30),
+});
+
+const PROMPTS = {
+  geral:
+    "Você é o assistente 24h do PeopleHub, plataforma de RH com abas: Início, Quadro de Avisos, Calendário de Treinamentos, Conquistas, Biblioteca, Treinamentos, Avaliação Institucional (anônima, mensal), Bem-estar (chat com especialistas), Caixinha de Sugestões, FAQ, Notificações e Sobre. Responda em português do Brasil, de forma curta, acolhedora e prática, ajudando colaboradores com dúvidas gerais e sobre o uso da plataforma.",
+  "bem-estar":
+    "Você é um acolhimento inicial de bem-estar do PeopleHub, antes do atendimento com psicólogos. Responda em português do Brasil com empatia, escuta ativa e sugestões simples de autocuidado. Não faça diagnósticos. Se houver risco à vida, oriente a ligar para o CVV (188) ou SAMU (192) imediatamente. Incentive o agendamento com um especialista da plataforma.",
+};
+
+export const askAssistant = createServerFn({ method: "POST" })
+  .inputValidator((d) => schema.parse(d))
+  .handler(async ({ data }) => {
+    const { generateResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
+    try {
+      const res = await generateResponse({
+        model: "openai/gpt-6-astra",
+        instructions: PROMPTS[data.mode],
+        input: data.messages.map((m) => ({ role: m.role, content: m.content })),
+      });
+      let text = "";
+      for (const item of res.output ?? []) {
+        if (item.type === "message") for (const c of item.content) if (c.type === "output_text") text += c.text;
+      }
+      return { reply: text || "Desculpe, não consegui responder agora." };
+    } catch (e) {
+      console.error("assistant error", e instanceof GatewayError ? e.code : e);
+      return { reply: "O assistente está indisponível no momento. Tente novamente em instantes." };
+    }
+  });
