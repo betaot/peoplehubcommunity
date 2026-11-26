@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Send, Loader2 } from "lucide-react";
 import { askAssistant } from "@/lib/assistant.functions";
 import { usePersisted } from "@/lib/store";
+import { Button } from "@/components/ui/button";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -12,7 +13,7 @@ export function ChatBox({ mode, greeting, storageKey }: { mode: "geral" | "bem-e
   const [loading, setLoading] = useState(false);
   const ask = useServerFn(askAssistant);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [messages, loading]);
+  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, [messages, loading]);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -25,6 +26,8 @@ export function ChatBox({ mode, greeting, storageKey }: { mode: "geral" | "bem-e
     try {
       const { reply } = await ask({ data: { mode, messages: next.slice(-20) } });
       setMessages([...next, { role: "assistant", content: reply }]);
+    } catch {
+      setMessages([...next, { role: "assistant", content: "Não foi possível conectar ao assistente. Sua mensagem foi preservada; tente novamente em instantes." }]);
     } finally {
       setLoading(false);
     }
@@ -47,7 +50,7 @@ export function ChatBox({ mode, greeting, storageKey }: { mode: "geral" | "bem-e
       </div>
       <form onSubmit={send} className="flex gap-2 border-t p-3">
         <input className="field" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Escreva sua mensagem…" />
-        <button className="btn btn-primary !px-3" disabled={loading || !input.trim()} aria-label="Enviar"><Send className="h-4 w-4" /></button>
+        <Button type="submit" disabled={loading || !input.trim()} aria-label="Enviar"><Send className="h-4 w-4" /></Button>
       </form>
     </div>
   );

@@ -39,7 +39,7 @@ export type Suggestion = { id: string; category: "Trabalho" | "Convivência" | "
 export type Notification = { id: string; text: string; date: string; read: boolean; to: string };
 export type Course = { id: string; title: string; level: "Jovem Aprendiz" | "Júnior" | "Pleno" | "Sênior" | "Liderança"; kind: "Material" | "Tutorial" | "Dica" | "Curso"; minutes: number; desc: string; progress: number };
 
-const today = new Date();
+const today = new Date("2026-11-26T12:00:00Z");
 const d = (offset: number) => new Date(today.getTime() + offset * 864e5).toISOString().slice(0, 10);
 
 export const seedNotices: Notice[] = [

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvaliacaoRouteImport } from './routes/avaliacao'
 import { Route as AvisosRouteImport } from './routes/avisos'
 import { Route as BemEstarRouteImport } from './routes/bem-estar'
@@ -18,6 +19,8 @@ import { Route as CalendarioRouteImport } from './routes/calendario'
 import { Route as ConquistasRouteImport } from './routes/conquistas'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SugestoesRouteImport } from './routes/sugestoes'
 import { Route as TreinamentosRouteImport } from './routes/treinamentos'
@@ -25,6 +28,11 @@ import { Route as TreinamentosRouteImport } from './routes/treinamentos'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AvaliacaoRoute = AvaliacaoRouteImport.update({
@@ -67,6 +75,16 @@ const NotificacoesRoute = NotificacoesRouteImport.update({
   path: '/notificacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
@@ -85,6 +103,7 @@ const TreinamentosRoute = TreinamentosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/avaliacao': typeof AvaliacaoRoute
   '/avisos': typeof AvisosRoute
   '/bem-estar': typeof BemEstarRoute
@@ -93,12 +112,15 @@ export interface FileRoutesByFullPath {
   '/conquistas': typeof ConquistasRoute
   '/faq': typeof FaqRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/perfil': typeof PerfilRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/treinamentos': typeof TreinamentosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/avaliacao': typeof AvaliacaoRoute
   '/avisos': typeof AvisosRoute
   '/bem-estar': typeof BemEstarRoute
@@ -107,6 +129,8 @@ export interface FileRoutesByTo {
   '/conquistas': typeof ConquistasRoute
   '/faq': typeof FaqRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/perfil': typeof PerfilRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/treinamentos': typeof TreinamentosRoute
@@ -114,6 +138,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/avaliacao': typeof AvaliacaoRoute
   '/avisos': typeof AvisosRoute
   '/bem-estar': typeof BemEstarRoute
@@ -122,6 +147,8 @@ export interface FileRoutesById {
   '/conquistas': typeof ConquistasRoute
   '/faq': typeof FaqRoute
   '/notificacoes': typeof NotificacoesRoute
+  '/perfil': typeof PerfilRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/treinamentos': typeof TreinamentosRoute
@@ -130,6 +157,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/avaliacao'
     | '/avisos'
     | '/bem-estar'
@@ -138,12 +166,15 @@ export interface FileRouteTypes {
     | '/conquistas'
     | '/faq'
     | '/notificacoes'
+    | '/perfil'
+    | '/reset-password'
     | '/sobre'
     | '/sugestoes'
     | '/treinamentos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/avaliacao'
     | '/avisos'
     | '/bem-estar'
@@ -152,12 +183,15 @@ export interface FileRouteTypes {
     | '/conquistas'
     | '/faq'
     | '/notificacoes'
+    | '/perfil'
+    | '/reset-password'
     | '/sobre'
     | '/sugestoes'
     | '/treinamentos'
   id:
     | '__root__'
     | '/'
+    | '/auth'
     | '/avaliacao'
     | '/avisos'
     | '/bem-estar'
@@ -166,6 +200,8 @@ export interface FileRouteTypes {
     | '/conquistas'
     | '/faq'
     | '/notificacoes'
+    | '/perfil'
+    | '/reset-password'
     | '/sobre'
     | '/sugestoes'
     | '/treinamentos'
@@ -173,6 +209,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   AvaliacaoRoute: typeof AvaliacaoRoute
   AvisosRoute: typeof AvisosRoute
   BemEstarRoute: typeof BemEstarRoute
@@ -181,6 +218,8 @@ export interface RootRouteChildren {
   ConquistasRoute: typeof ConquistasRoute
   FaqRoute: typeof FaqRoute
   NotificacoesRoute: typeof NotificacoesRoute
+  PerfilRoute: typeof PerfilRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SobreRoute: typeof SobreRoute
   SugestoesRoute: typeof SugestoesRoute
   TreinamentosRoute: typeof TreinamentosRoute
@@ -193,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/avaliacao': {
@@ -251,6 +297,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotificacoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
@@ -277,6 +337,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   AvaliacaoRoute: AvaliacaoRoute,
   AvisosRoute: AvisosRoute,
   BemEstarRoute: BemEstarRoute,
@@ -285,6 +346,8 @@ const rootRouteChildren: RootRouteChildren = {
   ConquistasRoute: ConquistasRoute,
   FaqRoute: FaqRoute,
   NotificacoesRoute: NotificacoesRoute,
+  PerfilRoute: PerfilRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SobreRoute: SobreRoute,
   SugestoesRoute: SugestoesRoute,
   TreinamentosRoute: TreinamentosRoute,
