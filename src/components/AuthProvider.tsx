@@ -5,13 +5,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 
-type Auth = { user: User | null; profile: Tables<"profiles"> | null; ready: boolean; refreshProfile: () => Promise<void> };
-const Context = createContext<Auth>({ user: null, profile: null, ready: false, refreshProfile: async () => {} });
+type Auth = { user: User | null; profile: Tables<"profiles"> | null; ready: boolean; isRH: boolean; refreshProfile: () => Promise<void> };
+const Context = createContext<Auth>({ user: null, profile: null, ready: false, isRH: false, refreshProfile: async () => {} });
 export const useAuth = () => useContext(Context);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Tables<"profiles"> | null>(null);
   const [ready, setReady] = useState(false);
+  const [isRH, setIsRH] = useState(false);
   const router = useRouter();
   const queryClient = useQueryClient();
   async function refreshProfile() {
@@ -19,6 +20,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!current) { setProfile(null); return; }
     const { data } = await supabase.from("profiles").select("*").eq("id", current.id).single();
     setProfile(data);
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", current.id);
+    setIsRH(!!roles?.some((r) => r.role === "rh"));
   }
   useEffect(() => {
     let active = true;
@@ -36,6 +39,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void supabase.auth.getUser().then(({ data }) => { if (active) { setUser(data.user); setReady(true); } });
     return () => { active = false; subscription.unsubscribe(); };
   }, [router, queryClient]);
-  useEffect(() => { if (user) void refreshProfile(); else setProfile(null); }, [user?.id]);
-  return <Context.Provider value={{ user, profile, ready, refreshProfile }}>{children}</Context.Provider>;
+  useEffect(() => { if (user) void refreshProfile(); else { setProfile(null); setIsRH(false); } }, [user?.id]);
+  return <Context.Provider value={{ user, profile, ready, isRH, refreshProfile }}>{children}</Context.Provider>;
 }

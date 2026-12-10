@@ -4,7 +4,10 @@ import { ShieldCheck, Star } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/AppShell";
 import { meta } from "@/lib/meta";
-import { usePersisted } from "@/lib/store";
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/components/AuthProvider";
+import { SignInGate } from "@/components/SignInGate";
 
 export const Route = createFileRoute("/avaliacao")({
   head: () => meta("Avaliação Institucional", "Avaliação mensal e anônima de colegas, clima e bem-estar no ambiente de trabalho."),
@@ -21,22 +24,25 @@ const QUESTIONS = [
 ];
 const COLLEAGUES = ["Equipe de Atendimento", "Equipe de Tecnologia", "Equipe de Logística", "Liderança direta", "RH"];
 
-type Result = { month: string; scores: number[] };
 
 function Avaliacao() {
   const month = new Date().toISOString().slice(0, 7);
-  const [results, setResults] = usePersisted<Result[]>("evaluations", []);
+  const { user } = useAuth();
+  const [done, setDone] = useState(false);
+  useEffect(() => { if (user) void supabase.from("evaluation_receipts").select("month").eq("month", month).then(({ data }) => setDone(!!data?.length)); }, [user?.id, month]);
   const [scores, setScores] = useState<number[]>(Array(QUESTIONS.length).fill(0));
   const [peer, setPeer] = useState(COLLEAGUES[0]);
   const [peerScore, setPeerScore] = useState(0);
   const [comment, setComment] = useState("");
-  const done = results.some((r) => r.month === month);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (scores.includes(0) || !peerScore) { toast.error("Responda todas as perguntas antes de enviar."); return; }
-    setResults((p) => [...p, { month, scores }]);
-    toast.success("Avaliação enviada de forma anônima. Obrigado!");
+    void supabase.rpc("submit_evaluation", { p_month: month, p_scores: scores, p_peer: peer ?? "", p_peer_score: peerScore, p_comment: comment.trim().slice(0, 800) }).then(({ error }) => {
+      if (error) { toast.error("Não foi possível enviar. Talvez você já tenha avaliado este mês."); return; }
+      setDone(true);
+      toast.success("Avaliação enviada de forma anônima. Obrigado!");
+    });
   }
 
   const avg = (i: number) => {
@@ -44,6 +50,7 @@ function Avaliacao() {
     return all.length ? (all.reduce((a, b) => a + b, 0) / all.length).toFixed(1) : "—";
   };
 
+  if (!user) return <SignInGate title="Avaliação Institucional" />;
   return (
     <div>
       <PageHeader eyebrow="Desenvolvimento" title="Avaliação Institucional" desc="Uma vez por mês, avalie de forma anônima seus colegas, o clima e sugira melhorias." />
