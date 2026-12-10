@@ -22,3 +22,24 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Concedendo o papel de RH (`rh`) a um usuário
+
+O Painel do RH (`/rh`) e as ações administrativas em Avisos, Sugestões, Pedidos de Atendimento e Resumo da Avaliação exigem o papel `rh` na tabela `public.user_roles`.
+
+Para atribuir o papel `rh` a um colaborador já cadastrado, execute no SQL Editor do Lovable Cloud / Supabase:
+
+```sql
+INSERT INTO public.user_roles (user_id, role)
+SELECT id, 'rh'::public.app_role
+FROM auth.users
+WHERE email = 'usuario@empresa.com'
+ON CONFLICT (user_id, role) DO NOTHING;
+```
+
+Ou diretamente pelo UUID do usuário:
+
+```sql
+INSERT INTO public.user_roles (user_id, role)
+VALUES ('<UUID_DO_USUARIO>', 'rh');
+```

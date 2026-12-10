@@ -21,6 +21,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NotificacoesRouteImport } from './routes/notificacoes'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RhRouteImport } from './routes/rh'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SugestoesRouteImport } from './routes/sugestoes'
 import { Route as TreinamentosRouteImport } from './routes/treinamentos'
@@ -85,6 +86,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RhRoute = RhRouteImport.update({
+  id: '/rh',
+  path: '/rh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/notificacoes': typeof NotificacoesRoute
   '/perfil': typeof PerfilRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rh': typeof RhRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/treinamentos': typeof TreinamentosRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/notificacoes': typeof NotificacoesRoute
   '/perfil': typeof PerfilRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rh': typeof RhRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/treinamentos': typeof TreinamentosRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/notificacoes': typeof NotificacoesRoute
   '/perfil': typeof PerfilRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rh': typeof RhRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/treinamentos': typeof TreinamentosRoute
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/notificacoes'
     | '/perfil'
     | '/reset-password'
+    | '/rh'
     | '/sobre'
     | '/sugestoes'
     | '/treinamentos'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/notificacoes'
     | '/perfil'
     | '/reset-password'
+    | '/rh'
     | '/sobre'
     | '/sugestoes'
     | '/treinamentos'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/notificacoes'
     | '/perfil'
     | '/reset-password'
+    | '/rh'
     | '/sobre'
     | '/sugestoes'
     | '/treinamentos'
@@ -220,6 +232,7 @@ export interface RootRouteChildren {
   NotificacoesRoute: typeof NotificacoesRoute
   PerfilRoute: typeof PerfilRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RhRoute: typeof RhRoute
   SobreRoute: typeof SobreRoute
   SugestoesRoute: typeof SugestoesRoute
   TreinamentosRoute: typeof TreinamentosRoute
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rh': {
+      id: '/rh'
+      path: '/rh'
+      fullPath: '/rh'
+      preLoaderRoute: typeof RhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sobre': {
       id: '/sobre'
       path: '/sobre'
@@ -348,6 +368,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotificacoesRoute: NotificacoesRoute,
   PerfilRoute: PerfilRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RhRoute: RhRoute,
   SobreRoute: SobreRoute,
   SugestoesRoute: SugestoesRoute,
   TreinamentosRoute: TreinamentosRoute,
