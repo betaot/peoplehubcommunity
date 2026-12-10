@@ -14,6 +14,58 @@ export type Database = {
   }
   public: {
     Tables: {
+      achievement_likes: {
+        Row: {
+          achievement_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          achievement_id: string
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "achievement_likes_achievement_id_fkey"
+            columns: ["achievement_id"]
+            isOneToOne: false
+            referencedRelation: "achievements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      achievements: {
+        Row: {
+          author_id: string | null
+          author_name: string
+          created_at: string
+          id: string
+          team: string
+          text: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          author_name?: string
+          created_at?: string
+          id?: string
+          team?: string
+          text: string
+        }
+        Update: {
+          author_id?: string | null
+          author_name?: string
+          created_at?: string
+          id?: string
+          team?: string
+          text?: string
+        }
+        Relationships: []
+      }
       anonymous_evaluations: {
         Row: {
           comment: string
@@ -42,6 +94,37 @@ export type Database = {
         }
         Relationships: []
       }
+      care_requests: {
+        Row: {
+          created_at: string
+          id: string
+          note: string
+          preferred_time: string
+          specialist: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          note?: string
+          preferred_time?: string
+          specialist: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string
+          preferred_time?: string
+          specialist?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       evaluation_receipts: {
         Row: {
           month: string
@@ -55,6 +138,34 @@ export type Database = {
         Update: {
           month?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      notices: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          pinned: boolean
+          title: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          pinned?: boolean
+          title: string
+          type?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          pinned?: boolean
+          title?: string
+          type?: string
         }
         Relationships: []
       }
@@ -96,6 +207,80 @@ export type Database = {
         }
         Relationships: []
       }
+      suggestion_votes: {
+        Row: {
+          suggestion_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          suggestion_id: string
+          user_id: string
+        }
+        Update: {
+          suggestion_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suggestion_votes_suggestion_id_fkey"
+            columns: ["suggestion_id"]
+            isOneToOne: false
+            referencedRelation: "suggestions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      suggestions: {
+        Row: {
+          anonymous: boolean
+          author_id: string | null
+          author_name: string
+          category: string
+          created_at: string
+          id: string
+          status: string
+          text: string
+        }
+        ComputedFields: never
+        Insert: {
+          anonymous?: boolean
+          author_id?: string | null
+          author_name?: string
+          category: string
+          created_at?: string
+          id?: string
+          status?: string
+          text: string
+        }
+        Update: {
+          anonymous?: boolean
+          author_id?: string | null
+          author_name?: string
+          category?: string
+          created_at?: string
+          id?: string
+          status?: string
+          text?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_state: {
         Row: {
           key: string
@@ -120,6 +305,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      evaluation_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          avg_peer: number
+          avg_scores: number[]
+          month: string
+          responses: number
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       submit_evaluation: {
         Args: {
           p_comment: string
@@ -132,7 +333,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "rh"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -259,6 +460,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["rh"],
+    },
   },
 } as const
