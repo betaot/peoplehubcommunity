@@ -8,6 +8,13 @@
       "when": 1795715618174,
       "tag": "0000_peoplehub_accounts_and_collaboration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796921376959,
+      "tag": "0001_lock_shared_collections",
+      "breakpoints": true
     }
   ]
 }
