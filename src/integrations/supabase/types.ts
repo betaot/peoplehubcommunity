@@ -23,6 +23,7 @@ export type Database = {
           peer_score: number
           scores: number[]
         }
+        ComputedFields: never
         Insert: {
           comment?: string
           id?: string
@@ -46,6 +47,7 @@ export type Database = {
           month: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           month: string
           user_id: string
@@ -63,6 +65,7 @@ export type Database = {
           job_title: string
           team: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           id: string
@@ -80,15 +83,16 @@ export type Database = {
       shared_collections: {
         Row: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -96,17 +100,18 @@ export type Database = {
         Row: {
           key: string
           user_id: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           user_id: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           user_id?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
