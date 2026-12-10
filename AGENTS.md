@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- PDFs for Biblioteca are generated client-side with jsPDF (src/lib/pdf.ts) from documentBodies; why: no file hosting needed for demo docs.

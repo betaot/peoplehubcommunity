@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { PageHeader } from "@/components/AppShell";
 import { meta } from "@/lib/meta";
 import { seedDocs } from "@/lib/store";
+import { downloadDocPdf } from "@/lib/pdf";
 
 export const Route = createFileRoute("/biblioteca")({
   head: () => meta("Biblioteca Digital", "Documentos, manuais, políticas e formulários da empresa em um só lugar."),
@@ -26,8 +27,8 @@ function Biblioteca() {
         {docs.map((d) => (
           <div key={d.id} className="flex items-center gap-4 p-4">
             <span className="grid h-10 w-10 place-items-center rounded-lg bg-coral-soft text-coral"><FileText className="h-5 w-5" /></span>
-            <div className="flex-1"><p className="font-semibold text-navy">{d.title}</p><p className="text-xs text-muted-foreground">{d.category} · PDF · {d.size} · atualizado em {new Date(d.updated + "T12:00").toLocaleDateString("pt-BR")}</p></div>
-            <button className="btn btn-ghost !py-1.5" onClick={() => toast("Download iniciado", { description: d.title })}><Download className="h-4 w-4" /> Baixar</button>
+            <div className="flex-1"><p className="font-semibold text-navy">{d.title}</p><p className="text-xs text-muted-foreground">{d.category} · PDF · atualizado em {new Date(d.updated + "T12:00").toLocaleDateString("pt-BR")}</p></div>
+            <button className="btn btn-ghost !py-1.5" onClick={() => downloadDocPdf(d).then(() => toast.success("Download concluído", { description: d.title }), () => toast.error("Não foi possível gerar o arquivo."))}><Download className="h-4 w-4" /> Baixar</button>
           </div>
         ))}
         {docs.length === 0 && <p className="p-6 text-sm text-muted-foreground">Nenhum documento encontrado.</p>}
